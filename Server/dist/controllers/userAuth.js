@@ -1,4 +1,4 @@
-import { UserLogin_Service, UserRegister_Service } from '../services/userAuth_Service.js';
+import { UserLogin_Service, UserLogOut_Service, UserRegister_Service } from '../services/userAuth_Service.js';
 export async function handle_UserRegister(req, res) {
     try {
         const data = req.body;
@@ -72,12 +72,6 @@ export async function handle_UserLogin(req, res) {
                 errors: error.validationErrors,
             });
         }
-        // // Check for password mismatch error
-        // if (error.message.includes('Password and confirm password do not match')) {
-        //   return res.status(400).json({
-        //     message: error.message,
-        //   });
-        // }
         // Generic error handling
         console.log(error);
         return res.status(500).json({
@@ -87,4 +81,34 @@ export async function handle_UserLogin(req, res) {
     }
 }
 ;
+export async function handleLogout_User(req, res) {
+    try {
+        const token = req.cookies.refreshToken;
+        if (!token) {
+            return res.status(401).json({
+                message: "No RefreshToken Found!",
+            });
+        }
+        ;
+        const data = await UserLogOut_Service(token);
+        if (data.message === 'No Data Found in Refresh Token!') {
+            return res.status(401).json({
+                message: data.message
+            });
+        }
+        ;
+        res.clearCookie('accessToken');
+        res.clearCookie('refreshToken');
+        return res.status(200).json({
+            message: data.message
+        });
+    }
+    catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            message: 'Logout failed',
+            error: error.message,
+        });
+    }
+}
 //# sourceMappingURL=userAuth.js.map

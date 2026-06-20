@@ -10,7 +10,7 @@ interface userData {
 export const generateAccessToken = (user: userData) => {
   return jwt.sign(
     { 
-      userId: user.id,
+      id: user.id,
       email: user.email,
     },
     config.Access_JWT, { expiresIn: '10m'}
@@ -22,7 +22,7 @@ export const generateRefreshToken = (user : userData) => {
 
   return jwt.sign(
     { 
-      userId: user.id,
+      id: user.id,
       email: user.email,
     }, 
     config.Refresh_JWT, { expiresIn: '1d' }

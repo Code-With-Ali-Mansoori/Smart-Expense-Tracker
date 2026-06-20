@@ -18,6 +18,7 @@ export const CreateUser_Query = async ({ username, email, password, confirm_pass
         },
     });
 };
+//Store Refresh Token in UserDB
 export const LoginUser_Query = async ({ email, refreshToken }) => {
     return await prisma.user.update({
         where: {
@@ -25,6 +26,17 @@ export const LoginUser_Query = async ({ email, refreshToken }) => {
         },
         data: {
             Refresh_Token: refreshToken
+        },
+    });
+};
+//Remove RefreshToken From DB
+export const LogOutUser_Query = async (email) => {
+    return await prisma.user.update({
+        where: {
+            email,
+        },
+        data: {
+            Refresh_Token: null
         },
     });
 };

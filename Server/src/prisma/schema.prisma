@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id               Int     @id @default(autoincrement())
+  username         String
+  email            String  @unique
+  password         String
+  confirm_password String
+  Refresh_Token    String?
+
+  notes Notes[]
+}
+
+model Notes {
+  id Int @id @default(autoincrement())
+  Title String 
+  Content String
+  userId Int
+
+  user User @relation(fields: [userId], references: [id]) 
+  ai_Content AI_Content?
+}
+
+model AI_Content {
+  id Int @id @default(autoincrement())
+  summary_content String 
+  Notes_tags String
+
+  noteId Int @unique
+  notes Notes @relation(fields: [noteId], references: [id])
+}

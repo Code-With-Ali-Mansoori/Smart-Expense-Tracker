@@ -40,4 +40,15 @@ export const LogOutUser_Query = async (email) => {
         },
     });
 };
+export const Rotate_RefreshToken_Query = async ({ email, OldrefreshToken, NewrefreshToken }) => {
+    return await prisma.user.update({
+        where: {
+            email,
+            Refresh_Token: OldrefreshToken
+        },
+        data: {
+            Refresh_Token: NewrefreshToken
+        },
+    });
+};
 //# sourceMappingURL=Auth_repoService.js.map

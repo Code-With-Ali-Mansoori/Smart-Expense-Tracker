@@ -1,4 +1,4 @@
-import { UserLogin_Service, UserLogOut_Service, UserRegister_Service } from '../services/userAuth_Service.js';
+import { UserLogin_Service, UserLogOut_Service, UserRefresh_Service, UserRegister_Service } from '../services/userAuth_Service.js';
 export async function handle_UserRegister(req, res) {
     try {
         const data = req.body;
@@ -101,6 +101,41 @@ export async function handleLogout_User(req, res) {
         res.clearCookie('refreshToken');
         return res.status(200).json({
             message: data.message
+        });
+    }
+    catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            message: 'Logout failed',
+            error: error.message,
+        });
+    }
+}
+export async function handle_Generate_Token(req, res) {
+    try {
+        const token = req.cookies.refreshToken;
+        if (!token) {
+            return res.status(401).json({
+                message: "No RefreshToken Found!",
+            });
+        }
+        ;
+        const data = await UserRefresh_Service(token);
+        if (typeof data.message === 'string') {
+            return res.status(401).json({
+                message: data.message
+            });
+        }
+        res.cookie("accessToken", data.message.AccesToken, {
+            httpOnly: true,
+            secure: true,
+        });
+        res.cookie("refreshToken", data.message.RefreshToken, {
+            httpOnly: true,
+            secure: true,
+        });
+        return res.status(200).json({
+            message: 'Token Refreshed Successfully!'
         });
     }
     catch (error) {

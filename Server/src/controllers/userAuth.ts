@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { UserLogin_Service, UserLogOut_Service, UserRegister_Service } from '../services/userAuth_Service.js';
+import { UserLogin_Service, UserLogOut_Service, UserRefresh_Service, UserRegister_Service } from '../services/userAuth_Service.js';
 
 export async function handle_UserRegister(req: Request, res: Response): Promise<object> {
   try {
@@ -119,6 +119,49 @@ export async function handleLogout_User(req: Request, res: Response): Promise<ob
 
     return res.status(200).json({
       message: data.message
+    });
+
+  } catch (error: any) {
+    console.log(error);
+
+    return res.status(500).json({
+      message: 'Logout failed',
+      error: error.message,
+    });
+  }
+}
+
+export async function handle_Generate_Token(req: Request, res: Response): Promise<object> {
+  try {
+
+    const token = req.cookies.refreshToken;
+
+    if (!token) {
+      return res.status(401).json({
+        message: "No RefreshToken Found!",
+      });
+    };
+
+    const data = await UserRefresh_Service(token);
+
+    if (typeof data.message === 'string') {
+      return res.status(401).json({
+        message: data.message
+      });
+    }
+
+    res.cookie("accessToken", data.message.AccesToken, {
+      httpOnly: true,
+      secure: true,
+    });
+
+    res.cookie("refreshToken", data.message.RefreshToken, {
+      httpOnly: true,
+      secure: true,
+    });
+
+    return res.status(200).json({
+      message: 'Token Refreshed Successfully!'
     });
 
   } catch (error: any) {

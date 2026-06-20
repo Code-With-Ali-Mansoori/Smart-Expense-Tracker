@@ -8,6 +8,10 @@ interface userLogin {
     email: string, refreshToken: string
 }
 
+interface userLogin2 {
+    email: string, OldrefreshToken: string, NewrefreshToken : string
+}
+
 // Checking User by Email
 export const CheckUser_Query = async (email: string) => {
     return await prisma.user.findUnique({
@@ -49,6 +53,18 @@ export const LogOutUser_Query = async ( email : string) => {
         },
         data: {
             Refresh_Token: null
+        },
+    });
+};
+
+export const Rotate_RefreshToken_Query = async ({ email, OldrefreshToken, NewrefreshToken }: userLogin2) => {
+    return await prisma.user.update({
+        where: {
+            email,
+            Refresh_Token: OldrefreshToken
+        },
+        data: {
+            Refresh_Token: NewrefreshToken
         },
     });
 };

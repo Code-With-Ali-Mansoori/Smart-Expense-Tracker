@@ -23,9 +23,10 @@ model Notes {
   Title String 
   Content String
   userId Int
+  ai_Content_id Int @unique
 
   user User @relation(fields: [userId], references: [id]) 
-  ai_Content AI_Content?
+  ai_content AI_Content @relation(fields: [ai_Content_id], references: [id])
 }
 
 model AI_Content {
@@ -33,6 +34,5 @@ model AI_Content {
   summary_content String 
   Notes_tags String
 
-  noteId Int @unique
-  notes Notes @relation(fields: [noteId], references: [id])
+  notes Notes?
 }

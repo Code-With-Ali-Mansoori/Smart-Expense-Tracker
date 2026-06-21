@@ -14,56 +14,46 @@ export type AggregateAI_Content = {
 };
 export type AI_ContentAvgAggregateOutputType = {
     id: number | null;
-    noteId: number | null;
 };
 export type AI_ContentSumAggregateOutputType = {
     id: number | null;
-    noteId: number | null;
 };
 export type AI_ContentMinAggregateOutputType = {
     id: number | null;
     summary_content: string | null;
     Notes_tags: string | null;
-    noteId: number | null;
 };
 export type AI_ContentMaxAggregateOutputType = {
     id: number | null;
     summary_content: string | null;
     Notes_tags: string | null;
-    noteId: number | null;
 };
 export type AI_ContentCountAggregateOutputType = {
     id: number;
     summary_content: number;
     Notes_tags: number;
-    noteId: number;
     _all: number;
 };
 export type AI_ContentAvgAggregateInputType = {
     id?: true;
-    noteId?: true;
 };
 export type AI_ContentSumAggregateInputType = {
     id?: true;
-    noteId?: true;
 };
 export type AI_ContentMinAggregateInputType = {
     id?: true;
     summary_content?: true;
     Notes_tags?: true;
-    noteId?: true;
 };
 export type AI_ContentMaxAggregateInputType = {
     id?: true;
     summary_content?: true;
     Notes_tags?: true;
-    noteId?: true;
 };
 export type AI_ContentCountAggregateInputType = {
     id?: true;
     summary_content?: true;
     Notes_tags?: true;
-    noteId?: true;
     _all?: true;
 };
 export type AI_ContentAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -146,7 +136,6 @@ export type AI_ContentGroupByOutputType = {
     id: number;
     summary_content: string;
     Notes_tags: string;
-    noteId: number;
     _count: AI_ContentCountAggregateOutputType | null;
     _avg: AI_ContentAvgAggregateOutputType | null;
     _sum: AI_ContentSumAggregateOutputType | null;
@@ -163,31 +152,27 @@ export type AI_ContentWhereInput = {
     id?: Prisma.IntFilter<"AI_Content"> | number;
     summary_content?: Prisma.StringFilter<"AI_Content"> | string;
     Notes_tags?: Prisma.StringFilter<"AI_Content"> | string;
-    noteId?: Prisma.IntFilter<"AI_Content"> | number;
-    notes?: Prisma.XOR<Prisma.NotesScalarRelationFilter, Prisma.NotesWhereInput>;
+    notes?: Prisma.XOR<Prisma.NotesNullableScalarRelationFilter, Prisma.NotesWhereInput> | null;
 };
 export type AI_ContentOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
     summary_content?: Prisma.SortOrder;
     Notes_tags?: Prisma.SortOrder;
-    noteId?: Prisma.SortOrder;
     notes?: Prisma.NotesOrderByWithRelationInput;
 };
 export type AI_ContentWhereUniqueInput = Prisma.AtLeast<{
     id?: number;
-    noteId?: number;
     AND?: Prisma.AI_ContentWhereInput | Prisma.AI_ContentWhereInput[];
     OR?: Prisma.AI_ContentWhereInput[];
     NOT?: Prisma.AI_ContentWhereInput | Prisma.AI_ContentWhereInput[];
     summary_content?: Prisma.StringFilter<"AI_Content"> | string;
     Notes_tags?: Prisma.StringFilter<"AI_Content"> | string;
-    notes?: Prisma.XOR<Prisma.NotesScalarRelationFilter, Prisma.NotesWhereInput>;
-}, "id" | "noteId">;
+    notes?: Prisma.XOR<Prisma.NotesNullableScalarRelationFilter, Prisma.NotesWhereInput> | null;
+}, "id">;
 export type AI_ContentOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
     summary_content?: Prisma.SortOrder;
     Notes_tags?: Prisma.SortOrder;
-    noteId?: Prisma.SortOrder;
     _count?: Prisma.AI_ContentCountOrderByAggregateInput;
     _avg?: Prisma.AI_ContentAvgOrderByAggregateInput;
     _max?: Prisma.AI_ContentMaxOrderByAggregateInput;
@@ -201,35 +186,33 @@ export type AI_ContentScalarWhereWithAggregatesInput = {
     id?: Prisma.IntWithAggregatesFilter<"AI_Content"> | number;
     summary_content?: Prisma.StringWithAggregatesFilter<"AI_Content"> | string;
     Notes_tags?: Prisma.StringWithAggregatesFilter<"AI_Content"> | string;
-    noteId?: Prisma.IntWithAggregatesFilter<"AI_Content"> | number;
 };
 export type AI_ContentCreateInput = {
     summary_content: string;
     Notes_tags: string;
-    notes: Prisma.NotesCreateNestedOneWithoutAi_ContentInput;
+    notes?: Prisma.NotesCreateNestedOneWithoutAi_contentInput;
 };
 export type AI_ContentUncheckedCreateInput = {
     id?: number;
     summary_content: string;
     Notes_tags: string;
-    noteId: number;
+    notes?: Prisma.NotesUncheckedCreateNestedOneWithoutAi_contentInput;
 };
 export type AI_ContentUpdateInput = {
     summary_content?: Prisma.StringFieldUpdateOperationsInput | string;
     Notes_tags?: Prisma.StringFieldUpdateOperationsInput | string;
-    notes?: Prisma.NotesUpdateOneRequiredWithoutAi_ContentNestedInput;
+    notes?: Prisma.NotesUpdateOneWithoutAi_contentNestedInput;
 };
 export type AI_ContentUncheckedUpdateInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
     summary_content?: Prisma.StringFieldUpdateOperationsInput | string;
     Notes_tags?: Prisma.StringFieldUpdateOperationsInput | string;
-    noteId?: Prisma.IntFieldUpdateOperationsInput | number;
+    notes?: Prisma.NotesUncheckedUpdateOneWithoutAi_contentNestedInput;
 };
 export type AI_ContentCreateManyInput = {
     id?: number;
     summary_content: string;
     Notes_tags: string;
-    noteId: number;
 };
 export type AI_ContentUpdateManyMutationInput = {
     summary_content?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -239,63 +222,41 @@ export type AI_ContentUncheckedUpdateManyInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
     summary_content?: Prisma.StringFieldUpdateOperationsInput | string;
     Notes_tags?: Prisma.StringFieldUpdateOperationsInput | string;
-    noteId?: Prisma.IntFieldUpdateOperationsInput | number;
 };
-export type AI_ContentNullableScalarRelationFilter = {
-    is?: Prisma.AI_ContentWhereInput | null;
-    isNot?: Prisma.AI_ContentWhereInput | null;
+export type AI_ContentScalarRelationFilter = {
+    is?: Prisma.AI_ContentWhereInput;
+    isNot?: Prisma.AI_ContentWhereInput;
 };
 export type AI_ContentCountOrderByAggregateInput = {
     id?: Prisma.SortOrder;
     summary_content?: Prisma.SortOrder;
     Notes_tags?: Prisma.SortOrder;
-    noteId?: Prisma.SortOrder;
 };
 export type AI_ContentAvgOrderByAggregateInput = {
     id?: Prisma.SortOrder;
-    noteId?: Prisma.SortOrder;
 };
 export type AI_ContentMaxOrderByAggregateInput = {
     id?: Prisma.SortOrder;
     summary_content?: Prisma.SortOrder;
     Notes_tags?: Prisma.SortOrder;
-    noteId?: Prisma.SortOrder;
 };
 export type AI_ContentMinOrderByAggregateInput = {
     id?: Prisma.SortOrder;
     summary_content?: Prisma.SortOrder;
     Notes_tags?: Prisma.SortOrder;
-    noteId?: Prisma.SortOrder;
 };
 export type AI_ContentSumOrderByAggregateInput = {
     id?: Prisma.SortOrder;
-    noteId?: Prisma.SortOrder;
 };
 export type AI_ContentCreateNestedOneWithoutNotesInput = {
     create?: Prisma.XOR<Prisma.AI_ContentCreateWithoutNotesInput, Prisma.AI_ContentUncheckedCreateWithoutNotesInput>;
     connectOrCreate?: Prisma.AI_ContentCreateOrConnectWithoutNotesInput;
     connect?: Prisma.AI_ContentWhereUniqueInput;
 };
-export type AI_ContentUncheckedCreateNestedOneWithoutNotesInput = {
-    create?: Prisma.XOR<Prisma.AI_ContentCreateWithoutNotesInput, Prisma.AI_ContentUncheckedCreateWithoutNotesInput>;
-    connectOrCreate?: Prisma.AI_ContentCreateOrConnectWithoutNotesInput;
-    connect?: Prisma.AI_ContentWhereUniqueInput;
-};
-export type AI_ContentUpdateOneWithoutNotesNestedInput = {
+export type AI_ContentUpdateOneRequiredWithoutNotesNestedInput = {
     create?: Prisma.XOR<Prisma.AI_ContentCreateWithoutNotesInput, Prisma.AI_ContentUncheckedCreateWithoutNotesInput>;
     connectOrCreate?: Prisma.AI_ContentCreateOrConnectWithoutNotesInput;
     upsert?: Prisma.AI_ContentUpsertWithoutNotesInput;
-    disconnect?: Prisma.AI_ContentWhereInput | boolean;
-    delete?: Prisma.AI_ContentWhereInput | boolean;
-    connect?: Prisma.AI_ContentWhereUniqueInput;
-    update?: Prisma.XOR<Prisma.XOR<Prisma.AI_ContentUpdateToOneWithWhereWithoutNotesInput, Prisma.AI_ContentUpdateWithoutNotesInput>, Prisma.AI_ContentUncheckedUpdateWithoutNotesInput>;
-};
-export type AI_ContentUncheckedUpdateOneWithoutNotesNestedInput = {
-    create?: Prisma.XOR<Prisma.AI_ContentCreateWithoutNotesInput, Prisma.AI_ContentUncheckedCreateWithoutNotesInput>;
-    connectOrCreate?: Prisma.AI_ContentCreateOrConnectWithoutNotesInput;
-    upsert?: Prisma.AI_ContentUpsertWithoutNotesInput;
-    disconnect?: Prisma.AI_ContentWhereInput | boolean;
-    delete?: Prisma.AI_ContentWhereInput | boolean;
     connect?: Prisma.AI_ContentWhereUniqueInput;
     update?: Prisma.XOR<Prisma.XOR<Prisma.AI_ContentUpdateToOneWithWhereWithoutNotesInput, Prisma.AI_ContentUpdateWithoutNotesInput>, Prisma.AI_ContentUncheckedUpdateWithoutNotesInput>;
 };
@@ -334,49 +295,38 @@ export type AI_ContentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
     id?: boolean;
     summary_content?: boolean;
     Notes_tags?: boolean;
-    noteId?: boolean;
-    notes?: boolean | Prisma.NotesDefaultArgs<ExtArgs>;
+    notes?: boolean | Prisma.AI_Content$notesArgs<ExtArgs>;
 }, ExtArgs["result"]["aI_Content"]>;
 export type AI_ContentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     summary_content?: boolean;
     Notes_tags?: boolean;
-    noteId?: boolean;
-    notes?: boolean | Prisma.NotesDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["aI_Content"]>;
 export type AI_ContentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     summary_content?: boolean;
     Notes_tags?: boolean;
-    noteId?: boolean;
-    notes?: boolean | Prisma.NotesDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["aI_Content"]>;
 export type AI_ContentSelectScalar = {
     id?: boolean;
     summary_content?: boolean;
     Notes_tags?: boolean;
-    noteId?: boolean;
 };
-export type AI_ContentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "summary_content" | "Notes_tags" | "noteId", ExtArgs["result"]["aI_Content"]>;
+export type AI_ContentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "summary_content" | "Notes_tags", ExtArgs["result"]["aI_Content"]>;
 export type AI_ContentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    notes?: boolean | Prisma.NotesDefaultArgs<ExtArgs>;
+    notes?: boolean | Prisma.AI_Content$notesArgs<ExtArgs>;
 };
-export type AI_ContentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    notes?: boolean | Prisma.NotesDefaultArgs<ExtArgs>;
-};
-export type AI_ContentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    notes?: boolean | Prisma.NotesDefaultArgs<ExtArgs>;
-};
+export type AI_ContentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {};
+export type AI_ContentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {};
 export type $AI_ContentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     name: "AI_Content";
     objects: {
-        notes: Prisma.$NotesPayload<ExtArgs>;
+        notes: Prisma.$NotesPayload<ExtArgs> | null;
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: number;
         summary_content: string;
         Notes_tags: string;
-        noteId: number;
     }, ExtArgs["result"]["aI_Content"]>;
     composites: {};
 };
@@ -706,7 +656,7 @@ export interface AI_ContentDelegate<ExtArgs extends runtime.Types.Extensions.Int
  */
 export interface Prisma__AI_ContentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise";
-    notes<T extends Prisma.NotesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NotesDefaultArgs<ExtArgs>>): Prisma.Prisma__NotesClient<runtime.Types.Result.GetResult<Prisma.$NotesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>;
+    notes<T extends Prisma.AI_Content$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AI_Content$notesArgs<ExtArgs>>): Prisma.Prisma__NotesClient<runtime.Types.Result.GetResult<Prisma.$NotesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -735,7 +685,6 @@ export interface AI_ContentFieldRefs {
     readonly id: Prisma.FieldRef<"AI_Content", 'Int'>;
     readonly summary_content: Prisma.FieldRef<"AI_Content", 'String'>;
     readonly Notes_tags: Prisma.FieldRef<"AI_Content", 'String'>;
-    readonly noteId: Prisma.FieldRef<"AI_Content", 'Int'>;
 }
 /**
  * AI_Content findUnique
@@ -980,10 +929,6 @@ export type AI_ContentCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
      */
     data: Prisma.AI_ContentCreateManyInput | Prisma.AI_ContentCreateManyInput[];
     skipDuplicates?: boolean;
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: Prisma.AI_ContentIncludeCreateManyAndReturn<ExtArgs> | null;
 };
 /**
  * AI_Content update
@@ -1051,10 +996,6 @@ export type AI_ContentUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
      * Limit how many AI_Contents to update.
      */
     limit?: number;
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: Prisma.AI_ContentIncludeUpdateManyAndReturn<ExtArgs> | null;
 };
 /**
  * AI_Content upsert
@@ -1118,6 +1059,24 @@ export type AI_ContentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
      * Limit how many AI_Contents to delete.
      */
     limit?: number;
+};
+/**
+ * AI_Content.notes
+ */
+export type AI_Content$notesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notes
+     */
+    select?: Prisma.NotesSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Notes
+     */
+    omit?: Prisma.NotesOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.NotesInclude<ExtArgs> | null;
+    where?: Prisma.NotesWhereInput;
 };
 /**
  * AI_Content without action

@@ -52,13 +52,13 @@ export declare const NotesScalarFieldEnum: {
     readonly Title: "Title";
     readonly Content: "Content";
     readonly userId: "userId";
+    readonly ai_Content_id: "ai_Content_id";
 };
 export type NotesScalarFieldEnum = (typeof NotesScalarFieldEnum)[keyof typeof NotesScalarFieldEnum];
 export declare const AI_ContentScalarFieldEnum: {
     readonly id: "id";
     readonly summary_content: "summary_content";
     readonly Notes_tags: "Notes_tags";
-    readonly noteId: "noteId";
 };
 export type AI_ContentScalarFieldEnum = (typeof AI_ContentScalarFieldEnum)[keyof typeof AI_ContentScalarFieldEnum];
 export declare const SortOrder: {

@@ -15,55 +15,65 @@ export type AggregateNotes = {
 export type NotesAvgAggregateOutputType = {
     id: number | null;
     userId: number | null;
+    ai_Content_id: number | null;
 };
 export type NotesSumAggregateOutputType = {
     id: number | null;
     userId: number | null;
+    ai_Content_id: number | null;
 };
 export type NotesMinAggregateOutputType = {
     id: number | null;
     Title: string | null;
     Content: string | null;
     userId: number | null;
+    ai_Content_id: number | null;
 };
 export type NotesMaxAggregateOutputType = {
     id: number | null;
     Title: string | null;
     Content: string | null;
     userId: number | null;
+    ai_Content_id: number | null;
 };
 export type NotesCountAggregateOutputType = {
     id: number;
     Title: number;
     Content: number;
     userId: number;
+    ai_Content_id: number;
     _all: number;
 };
 export type NotesAvgAggregateInputType = {
     id?: true;
     userId?: true;
+    ai_Content_id?: true;
 };
 export type NotesSumAggregateInputType = {
     id?: true;
     userId?: true;
+    ai_Content_id?: true;
 };
 export type NotesMinAggregateInputType = {
     id?: true;
     Title?: true;
     Content?: true;
     userId?: true;
+    ai_Content_id?: true;
 };
 export type NotesMaxAggregateInputType = {
     id?: true;
     Title?: true;
     Content?: true;
     userId?: true;
+    ai_Content_id?: true;
 };
 export type NotesCountAggregateInputType = {
     id?: true;
     Title?: true;
     Content?: true;
     userId?: true;
+    ai_Content_id?: true;
     _all?: true;
 };
 export type NotesAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -147,6 +157,7 @@ export type NotesGroupByOutputType = {
     Title: string;
     Content: string;
     userId: number;
+    ai_Content_id: number;
     _count: NotesCountAggregateOutputType | null;
     _avg: NotesAvgAggregateOutputType | null;
     _sum: NotesSumAggregateOutputType | null;
@@ -164,19 +175,22 @@ export type NotesWhereInput = {
     Title?: Prisma.StringFilter<"Notes"> | string;
     Content?: Prisma.StringFilter<"Notes"> | string;
     userId?: Prisma.IntFilter<"Notes"> | number;
+    ai_Content_id?: Prisma.IntFilter<"Notes"> | number;
     user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
-    ai_Content?: Prisma.XOR<Prisma.AI_ContentNullableScalarRelationFilter, Prisma.AI_ContentWhereInput> | null;
+    ai_content?: Prisma.XOR<Prisma.AI_ContentScalarRelationFilter, Prisma.AI_ContentWhereInput>;
 };
 export type NotesOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
     Title?: Prisma.SortOrder;
     Content?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    ai_Content_id?: Prisma.SortOrder;
     user?: Prisma.UserOrderByWithRelationInput;
-    ai_Content?: Prisma.AI_ContentOrderByWithRelationInput;
+    ai_content?: Prisma.AI_ContentOrderByWithRelationInput;
 };
 export type NotesWhereUniqueInput = Prisma.AtLeast<{
     id?: number;
+    ai_Content_id?: number;
     AND?: Prisma.NotesWhereInput | Prisma.NotesWhereInput[];
     OR?: Prisma.NotesWhereInput[];
     NOT?: Prisma.NotesWhereInput | Prisma.NotesWhereInput[];
@@ -184,13 +198,14 @@ export type NotesWhereUniqueInput = Prisma.AtLeast<{
     Content?: Prisma.StringFilter<"Notes"> | string;
     userId?: Prisma.IntFilter<"Notes"> | number;
     user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
-    ai_Content?: Prisma.XOR<Prisma.AI_ContentNullableScalarRelationFilter, Prisma.AI_ContentWhereInput> | null;
-}, "id">;
+    ai_content?: Prisma.XOR<Prisma.AI_ContentScalarRelationFilter, Prisma.AI_ContentWhereInput>;
+}, "id" | "ai_Content_id">;
 export type NotesOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
     Title?: Prisma.SortOrder;
     Content?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    ai_Content_id?: Prisma.SortOrder;
     _count?: Prisma.NotesCountOrderByAggregateInput;
     _avg?: Prisma.NotesAvgOrderByAggregateInput;
     _max?: Prisma.NotesMaxOrderByAggregateInput;
@@ -205,38 +220,40 @@ export type NotesScalarWhereWithAggregatesInput = {
     Title?: Prisma.StringWithAggregatesFilter<"Notes"> | string;
     Content?: Prisma.StringWithAggregatesFilter<"Notes"> | string;
     userId?: Prisma.IntWithAggregatesFilter<"Notes"> | number;
+    ai_Content_id?: Prisma.IntWithAggregatesFilter<"Notes"> | number;
 };
 export type NotesCreateInput = {
     Title: string;
     Content: string;
     user: Prisma.UserCreateNestedOneWithoutNotesInput;
-    ai_Content?: Prisma.AI_ContentCreateNestedOneWithoutNotesInput;
+    ai_content: Prisma.AI_ContentCreateNestedOneWithoutNotesInput;
 };
 export type NotesUncheckedCreateInput = {
     id?: number;
     Title: string;
     Content: string;
     userId: number;
-    ai_Content?: Prisma.AI_ContentUncheckedCreateNestedOneWithoutNotesInput;
+    ai_Content_id: number;
 };
 export type NotesUpdateInput = {
     Title?: Prisma.StringFieldUpdateOperationsInput | string;
     Content?: Prisma.StringFieldUpdateOperationsInput | string;
     user?: Prisma.UserUpdateOneRequiredWithoutNotesNestedInput;
-    ai_Content?: Prisma.AI_ContentUpdateOneWithoutNotesNestedInput;
+    ai_content?: Prisma.AI_ContentUpdateOneRequiredWithoutNotesNestedInput;
 };
 export type NotesUncheckedUpdateInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
     Title?: Prisma.StringFieldUpdateOperationsInput | string;
     Content?: Prisma.StringFieldUpdateOperationsInput | string;
     userId?: Prisma.IntFieldUpdateOperationsInput | number;
-    ai_Content?: Prisma.AI_ContentUncheckedUpdateOneWithoutNotesNestedInput;
+    ai_Content_id?: Prisma.IntFieldUpdateOperationsInput | number;
 };
 export type NotesCreateManyInput = {
     id?: number;
     Title: string;
     Content: string;
     userId: number;
+    ai_Content_id: number;
 };
 export type NotesUpdateManyMutationInput = {
     Title?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -247,6 +264,7 @@ export type NotesUncheckedUpdateManyInput = {
     Title?: Prisma.StringFieldUpdateOperationsInput | string;
     Content?: Prisma.StringFieldUpdateOperationsInput | string;
     userId?: Prisma.IntFieldUpdateOperationsInput | number;
+    ai_Content_id?: Prisma.IntFieldUpdateOperationsInput | number;
 };
 export type NotesListRelationFilter = {
     every?: Prisma.NotesWhereInput;
@@ -261,30 +279,35 @@ export type NotesCountOrderByAggregateInput = {
     Title?: Prisma.SortOrder;
     Content?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    ai_Content_id?: Prisma.SortOrder;
 };
 export type NotesAvgOrderByAggregateInput = {
     id?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    ai_Content_id?: Prisma.SortOrder;
 };
 export type NotesMaxOrderByAggregateInput = {
     id?: Prisma.SortOrder;
     Title?: Prisma.SortOrder;
     Content?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    ai_Content_id?: Prisma.SortOrder;
 };
 export type NotesMinOrderByAggregateInput = {
     id?: Prisma.SortOrder;
     Title?: Prisma.SortOrder;
     Content?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    ai_Content_id?: Prisma.SortOrder;
 };
 export type NotesSumOrderByAggregateInput = {
     id?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    ai_Content_id?: Prisma.SortOrder;
 };
-export type NotesScalarRelationFilter = {
-    is?: Prisma.NotesWhereInput;
-    isNot?: Prisma.NotesWhereInput;
+export type NotesNullableScalarRelationFilter = {
+    is?: Prisma.NotesWhereInput | null;
+    isNot?: Prisma.NotesWhereInput | null;
 };
 export type NotesCreateNestedManyWithoutUserInput = {
     create?: Prisma.XOR<Prisma.NotesCreateWithoutUserInput, Prisma.NotesUncheckedCreateWithoutUserInput> | Prisma.NotesCreateWithoutUserInput[] | Prisma.NotesUncheckedCreateWithoutUserInput[];
@@ -324,28 +347,44 @@ export type NotesUncheckedUpdateManyWithoutUserNestedInput = {
     updateMany?: Prisma.NotesUpdateManyWithWhereWithoutUserInput | Prisma.NotesUpdateManyWithWhereWithoutUserInput[];
     deleteMany?: Prisma.NotesScalarWhereInput | Prisma.NotesScalarWhereInput[];
 };
-export type NotesCreateNestedOneWithoutAi_ContentInput = {
-    create?: Prisma.XOR<Prisma.NotesCreateWithoutAi_ContentInput, Prisma.NotesUncheckedCreateWithoutAi_ContentInput>;
-    connectOrCreate?: Prisma.NotesCreateOrConnectWithoutAi_ContentInput;
+export type NotesCreateNestedOneWithoutAi_contentInput = {
+    create?: Prisma.XOR<Prisma.NotesCreateWithoutAi_contentInput, Prisma.NotesUncheckedCreateWithoutAi_contentInput>;
+    connectOrCreate?: Prisma.NotesCreateOrConnectWithoutAi_contentInput;
     connect?: Prisma.NotesWhereUniqueInput;
 };
-export type NotesUpdateOneRequiredWithoutAi_ContentNestedInput = {
-    create?: Prisma.XOR<Prisma.NotesCreateWithoutAi_ContentInput, Prisma.NotesUncheckedCreateWithoutAi_ContentInput>;
-    connectOrCreate?: Prisma.NotesCreateOrConnectWithoutAi_ContentInput;
-    upsert?: Prisma.NotesUpsertWithoutAi_ContentInput;
+export type NotesUncheckedCreateNestedOneWithoutAi_contentInput = {
+    create?: Prisma.XOR<Prisma.NotesCreateWithoutAi_contentInput, Prisma.NotesUncheckedCreateWithoutAi_contentInput>;
+    connectOrCreate?: Prisma.NotesCreateOrConnectWithoutAi_contentInput;
     connect?: Prisma.NotesWhereUniqueInput;
-    update?: Prisma.XOR<Prisma.XOR<Prisma.NotesUpdateToOneWithWhereWithoutAi_ContentInput, Prisma.NotesUpdateWithoutAi_ContentInput>, Prisma.NotesUncheckedUpdateWithoutAi_ContentInput>;
+};
+export type NotesUpdateOneWithoutAi_contentNestedInput = {
+    create?: Prisma.XOR<Prisma.NotesCreateWithoutAi_contentInput, Prisma.NotesUncheckedCreateWithoutAi_contentInput>;
+    connectOrCreate?: Prisma.NotesCreateOrConnectWithoutAi_contentInput;
+    upsert?: Prisma.NotesUpsertWithoutAi_contentInput;
+    disconnect?: Prisma.NotesWhereInput | boolean;
+    delete?: Prisma.NotesWhereInput | boolean;
+    connect?: Prisma.NotesWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.NotesUpdateToOneWithWhereWithoutAi_contentInput, Prisma.NotesUpdateWithoutAi_contentInput>, Prisma.NotesUncheckedUpdateWithoutAi_contentInput>;
+};
+export type NotesUncheckedUpdateOneWithoutAi_contentNestedInput = {
+    create?: Prisma.XOR<Prisma.NotesCreateWithoutAi_contentInput, Prisma.NotesUncheckedCreateWithoutAi_contentInput>;
+    connectOrCreate?: Prisma.NotesCreateOrConnectWithoutAi_contentInput;
+    upsert?: Prisma.NotesUpsertWithoutAi_contentInput;
+    disconnect?: Prisma.NotesWhereInput | boolean;
+    delete?: Prisma.NotesWhereInput | boolean;
+    connect?: Prisma.NotesWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.NotesUpdateToOneWithWhereWithoutAi_contentInput, Prisma.NotesUpdateWithoutAi_contentInput>, Prisma.NotesUncheckedUpdateWithoutAi_contentInput>;
 };
 export type NotesCreateWithoutUserInput = {
     Title: string;
     Content: string;
-    ai_Content?: Prisma.AI_ContentCreateNestedOneWithoutNotesInput;
+    ai_content: Prisma.AI_ContentCreateNestedOneWithoutNotesInput;
 };
 export type NotesUncheckedCreateWithoutUserInput = {
     id?: number;
     Title: string;
     Content: string;
-    ai_Content?: Prisma.AI_ContentUncheckedCreateNestedOneWithoutNotesInput;
+    ai_Content_id: number;
 };
 export type NotesCreateOrConnectWithoutUserInput = {
     where: Prisma.NotesWhereUniqueInput;
@@ -376,37 +415,38 @@ export type NotesScalarWhereInput = {
     Title?: Prisma.StringFilter<"Notes"> | string;
     Content?: Prisma.StringFilter<"Notes"> | string;
     userId?: Prisma.IntFilter<"Notes"> | number;
+    ai_Content_id?: Prisma.IntFilter<"Notes"> | number;
 };
-export type NotesCreateWithoutAi_ContentInput = {
+export type NotesCreateWithoutAi_contentInput = {
     Title: string;
     Content: string;
     user: Prisma.UserCreateNestedOneWithoutNotesInput;
 };
-export type NotesUncheckedCreateWithoutAi_ContentInput = {
+export type NotesUncheckedCreateWithoutAi_contentInput = {
     id?: number;
     Title: string;
     Content: string;
     userId: number;
 };
-export type NotesCreateOrConnectWithoutAi_ContentInput = {
+export type NotesCreateOrConnectWithoutAi_contentInput = {
     where: Prisma.NotesWhereUniqueInput;
-    create: Prisma.XOR<Prisma.NotesCreateWithoutAi_ContentInput, Prisma.NotesUncheckedCreateWithoutAi_ContentInput>;
+    create: Prisma.XOR<Prisma.NotesCreateWithoutAi_contentInput, Prisma.NotesUncheckedCreateWithoutAi_contentInput>;
 };
-export type NotesUpsertWithoutAi_ContentInput = {
-    update: Prisma.XOR<Prisma.NotesUpdateWithoutAi_ContentInput, Prisma.NotesUncheckedUpdateWithoutAi_ContentInput>;
-    create: Prisma.XOR<Prisma.NotesCreateWithoutAi_ContentInput, Prisma.NotesUncheckedCreateWithoutAi_ContentInput>;
+export type NotesUpsertWithoutAi_contentInput = {
+    update: Prisma.XOR<Prisma.NotesUpdateWithoutAi_contentInput, Prisma.NotesUncheckedUpdateWithoutAi_contentInput>;
+    create: Prisma.XOR<Prisma.NotesCreateWithoutAi_contentInput, Prisma.NotesUncheckedCreateWithoutAi_contentInput>;
     where?: Prisma.NotesWhereInput;
 };
-export type NotesUpdateToOneWithWhereWithoutAi_ContentInput = {
+export type NotesUpdateToOneWithWhereWithoutAi_contentInput = {
     where?: Prisma.NotesWhereInput;
-    data: Prisma.XOR<Prisma.NotesUpdateWithoutAi_ContentInput, Prisma.NotesUncheckedUpdateWithoutAi_ContentInput>;
+    data: Prisma.XOR<Prisma.NotesUpdateWithoutAi_contentInput, Prisma.NotesUncheckedUpdateWithoutAi_contentInput>;
 };
-export type NotesUpdateWithoutAi_ContentInput = {
+export type NotesUpdateWithoutAi_contentInput = {
     Title?: Prisma.StringFieldUpdateOperationsInput | string;
     Content?: Prisma.StringFieldUpdateOperationsInput | string;
     user?: Prisma.UserUpdateOneRequiredWithoutNotesNestedInput;
 };
-export type NotesUncheckedUpdateWithoutAi_ContentInput = {
+export type NotesUncheckedUpdateWithoutAi_contentInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
     Title?: Prisma.StringFieldUpdateOperationsInput | string;
     Content?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -416,73 +456,84 @@ export type NotesCreateManyUserInput = {
     id?: number;
     Title: string;
     Content: string;
+    ai_Content_id: number;
 };
 export type NotesUpdateWithoutUserInput = {
     Title?: Prisma.StringFieldUpdateOperationsInput | string;
     Content?: Prisma.StringFieldUpdateOperationsInput | string;
-    ai_Content?: Prisma.AI_ContentUpdateOneWithoutNotesNestedInput;
+    ai_content?: Prisma.AI_ContentUpdateOneRequiredWithoutNotesNestedInput;
 };
 export type NotesUncheckedUpdateWithoutUserInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
     Title?: Prisma.StringFieldUpdateOperationsInput | string;
     Content?: Prisma.StringFieldUpdateOperationsInput | string;
-    ai_Content?: Prisma.AI_ContentUncheckedUpdateOneWithoutNotesNestedInput;
+    ai_Content_id?: Prisma.IntFieldUpdateOperationsInput | number;
 };
 export type NotesUncheckedUpdateManyWithoutUserInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
     Title?: Prisma.StringFieldUpdateOperationsInput | string;
     Content?: Prisma.StringFieldUpdateOperationsInput | string;
+    ai_Content_id?: Prisma.IntFieldUpdateOperationsInput | number;
 };
 export type NotesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     Title?: boolean;
     Content?: boolean;
     userId?: boolean;
+    ai_Content_id?: boolean;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
-    ai_Content?: boolean | Prisma.Notes$ai_ContentArgs<ExtArgs>;
+    ai_content?: boolean | Prisma.AI_ContentDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["notes"]>;
 export type NotesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     Title?: boolean;
     Content?: boolean;
     userId?: boolean;
+    ai_Content_id?: boolean;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    ai_content?: boolean | Prisma.AI_ContentDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["notes"]>;
 export type NotesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     Title?: boolean;
     Content?: boolean;
     userId?: boolean;
+    ai_Content_id?: boolean;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    ai_content?: boolean | Prisma.AI_ContentDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["notes"]>;
 export type NotesSelectScalar = {
     id?: boolean;
     Title?: boolean;
     Content?: boolean;
     userId?: boolean;
+    ai_Content_id?: boolean;
 };
-export type NotesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "Title" | "Content" | "userId", ExtArgs["result"]["notes"]>;
+export type NotesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "Title" | "Content" | "userId" | "ai_Content_id", ExtArgs["result"]["notes"]>;
 export type NotesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
-    ai_Content?: boolean | Prisma.Notes$ai_ContentArgs<ExtArgs>;
+    ai_content?: boolean | Prisma.AI_ContentDefaultArgs<ExtArgs>;
 };
 export type NotesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    ai_content?: boolean | Prisma.AI_ContentDefaultArgs<ExtArgs>;
 };
 export type NotesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    ai_content?: boolean | Prisma.AI_ContentDefaultArgs<ExtArgs>;
 };
 export type $NotesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     name: "Notes";
     objects: {
         user: Prisma.$UserPayload<ExtArgs>;
-        ai_Content: Prisma.$AI_ContentPayload<ExtArgs> | null;
+        ai_content: Prisma.$AI_ContentPayload<ExtArgs>;
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: number;
         Title: string;
         Content: string;
         userId: number;
+        ai_Content_id: number;
     }, ExtArgs["result"]["notes"]>;
     composites: {};
 };
@@ -813,7 +864,7 @@ export interface NotesDelegate<ExtArgs extends runtime.Types.Extensions.Internal
 export interface Prisma__NotesClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise";
     user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>;
-    ai_Content<T extends Prisma.Notes$ai_ContentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Notes$ai_ContentArgs<ExtArgs>>): Prisma.Prisma__AI_ContentClient<runtime.Types.Result.GetResult<Prisma.$AI_ContentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
+    ai_content<T extends Prisma.AI_ContentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AI_ContentDefaultArgs<ExtArgs>>): Prisma.Prisma__AI_ContentClient<runtime.Types.Result.GetResult<Prisma.$AI_ContentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>;
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -843,6 +894,7 @@ export interface NotesFieldRefs {
     readonly Title: Prisma.FieldRef<"Notes", 'String'>;
     readonly Content: Prisma.FieldRef<"Notes", 'String'>;
     readonly userId: Prisma.FieldRef<"Notes", 'Int'>;
+    readonly ai_Content_id: Prisma.FieldRef<"Notes", 'Int'>;
 }
 /**
  * Notes findUnique
@@ -1225,24 +1277,6 @@ export type NotesDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
      * Limit how many Notes to delete.
      */
     limit?: number;
-};
-/**
- * Notes.ai_Content
- */
-export type Notes$ai_ContentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AI_Content
-     */
-    select?: Prisma.AI_ContentSelect<ExtArgs> | null;
-    /**
-     * Omit specific fields from the AI_Content
-     */
-    omit?: Prisma.AI_ContentOmit<ExtArgs> | null;
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: Prisma.AI_ContentInclude<ExtArgs> | null;
-    where?: Prisma.AI_ContentWhereInput;
 };
 /**
  * Notes without action

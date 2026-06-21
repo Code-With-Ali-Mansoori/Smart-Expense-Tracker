@@ -64,13 +64,13 @@ export const NotesScalarFieldEnum = {
     id: 'id',
     Title: 'Title',
     Content: 'Content',
-    userId: 'userId'
+    userId: 'userId',
+    ai_Content_id: 'ai_Content_id'
 };
 export const AI_ContentScalarFieldEnum = {
     id: 'id',
     summary_content: 'summary_content',
-    Notes_tags: 'Notes_tags',
-    noteId: 'noteId'
+    Notes_tags: 'Notes_tags'
 };
 export const SortOrder = {
     asc: 'asc',

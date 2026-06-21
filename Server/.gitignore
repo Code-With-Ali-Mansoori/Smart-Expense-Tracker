@@ -7,3 +7,9 @@ yarn-error.log*
 coverage/
 
 /src/generated/prisma
+/dist/
+/prisma.config.js
+/prisma.config.js.map
+/prisma.config.d.ts
+/prisma.config.d.ts.map
+tmp_query.sql

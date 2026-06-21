@@ -1,10 +1,15 @@
 import redis from "../config/redis_config.js";
 import { generate_content } from "../helpers/genAi_config.js";
-import { Create_AINotes_Query, Create_Notes_Query, Get_Note_By_Id_Query } from "../repositories/notes_repo.js";
+import { Create_AINotes_Query, Create_Notes_Query, Get_Note_By_Id_Query, Delete_Note_By_Id_Query, Delete_AI_Content_By_Id_Query, Update_Note_Query, Update_AI_Content_Query } from "../repositories/notes_repo.js";
 
 interface notesCreate {
     title: string,
     content: string
+}
+
+interface NotesUpdate {
+    title?: string;
+    content?: string;
 }
 
 export const CreateNotes_service = async (data: notesCreate, userId: number): Promise<object> => {
@@ -28,7 +33,7 @@ export const CreateNotes_service = async (data: notesCreate, userId: number): Pr
         };
 
         //Cahced in Redis
-        const key = `users${ai.id}:notes:${createdNotes.id}`;
+        const key = `users${userId}:notes:${createdNotes.id}`;
 
         await redis.hset(key, paylaod);
         await redis.expire(key, 300);   // 5 minutes = 300 seconds
@@ -140,6 +145,129 @@ export const ReadNotes_service = async (noteId: number, userId: number): Promise
             status: 500,
             message: 'Read Notes failed!',
             error: error.message,
+        };
+    }
+}
+
+export const DeleteNotes_service = async (noteId: number, userId: number): Promise<any> => {
+    try {
+        const key = `users${userId}:notes:${noteId}`;
+
+        // 1. Search in cache first. If found, delete it.
+        try {
+            const cachedNote = await redis.hgetall(key);
+            if (cachedNote && Object.keys(cachedNote).length > 0) {
+                console.log("Found in cache, deleting...");
+                await redis.del(key);
+            }
+        } catch (cacheError) {
+            console.error("Cache delete error:", cacheError);
+        }
+
+        // 2. Fetch from database to verify existence and ownership
+        const note = await Get_Note_By_Id_Query(noteId);
+        if (!note) {
+            return {
+                status: 404,
+                message: "Note not found"
+            };
+        }
+
+        if (note.userId !== userId) {
+            return {
+                status: 403,
+                message: "Unauthorized to delete this note"
+            };
+        }
+
+        // 3. Delete from DB: Note first, then AI Content
+        await Delete_Note_By_Id_Query(noteId);
+        await Delete_AI_Content_By_Id_Query(note.ai_Content_id);
+
+        return {
+            status: 200,
+            message: "Note deleted successfully"
+        };
+
+    } catch (error: any) {
+        console.error(error);
+        return {
+            status: 500,
+            message: 'Delete Notes failed!',
+            error: error.message,
+        };
+    }
+}
+
+export const UpdateNotes_service = async (noteId: number, data: NotesUpdate, userId: number): Promise<any> => {
+    try {
+        const { title, content } = data;
+
+        // 1. Fetch existing note to verify existence and ownership
+        const note = await Get_Note_By_Id_Query(noteId);
+        if (!note) {
+            return {
+                status: 404,
+                message: "Note not found"
+            };
+        }
+
+        if (note.userId !== userId) {
+            return {
+                status: 403,
+                message: "Unauthorized to update this note"
+            };
+        }
+
+        // 2. Merge updated fields with existing ones
+        const updatedTitle = title !== undefined ? title : note.Title;
+        const updatedContent = content !== undefined ? content : note.Content;
+
+        // 3. Re-generate AI summary and tags
+        const { summary, tags } = await generate_content(updatedTitle, updatedContent);
+
+        // 4. Update database tables
+        await Update_AI_Content_Query(note.ai_Content_id, summary, tags);
+        await Update_Note_Query(noteId, updatedTitle, updatedContent);
+
+        // 5. Update Redis cache
+        const key = `users${userId}:notes:${noteId}`;
+
+        const payload = {
+            Title: updatedTitle,
+            UserContent: updatedContent,
+            AI_summary: summary,
+            AI_tags: tags,
+            userId: userId.toString(),
+            notesId: noteId.toString()
+        };
+
+        try {
+            await redis.hset(key, payload);
+            await redis.expire(key, 300); // Expire in 5 minutes
+
+        } catch (cacheError) {
+            console.error("Cache update error:", cacheError);
+        }
+
+        // 6. Return response payload matching ReadNotes_service output fields
+        return {
+            status: 200,
+            message: "Note updated successfully",
+            data: {
+                Title: updatedTitle,
+                Content: updatedContent,
+                Notes_tags: tags,
+                summary_content: summary
+            }
+        };
+
+    } catch (error: any) {
+        console.error(error);
+        return {
+            status: 500,
+            message: 'Update Notes failed!',
+            error: error.message
         };
     }
 }

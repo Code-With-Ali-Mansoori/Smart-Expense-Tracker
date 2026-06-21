@@ -29,3 +29,36 @@ export const Get_Note_By_Id_Query = async (id : number) => {
     })
 }
 
+export const Delete_Note_By_Id_Query = async (id : number) => {
+    return await prisma.notes.delete({
+        where : { id }
+    })
+}
+
+export const Delete_AI_Content_By_Id_Query = async (id : number) => {
+    return await prisma.aI_Content.delete({
+        where : { id }
+    })
+}
+
+export const Update_Note_Query = async (id : number, title : string, content : string) => {
+    return await prisma.notes.update({
+        where : { id },
+        data : {
+            Title : title,
+            Content : content
+        }
+    })
+}
+
+export const Update_AI_Content_Query = async (id : number, summary : string, tags : string) => {
+    return await prisma.aI_Content.update({
+        where : { id },
+        data : {
+            summary_content : summary,
+            Notes_tags : tags
+        }
+    })
+}
+
+

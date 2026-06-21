@@ -25,4 +25,32 @@ export const Get_Note_By_Id_Query = async (id) => {
         }
     });
 };
+export const Delete_Note_By_Id_Query = async (id) => {
+    return await prisma.notes.delete({
+        where: { id }
+    });
+};
+export const Delete_AI_Content_By_Id_Query = async (id) => {
+    return await prisma.aI_Content.delete({
+        where: { id }
+    });
+};
+export const Update_Note_Query = async (id, title, content) => {
+    return await prisma.notes.update({
+        where: { id },
+        data: {
+            Title: title,
+            Content: content
+        }
+    });
+};
+export const Update_AI_Content_Query = async (id, summary, tags) => {
+    return await prisma.aI_Content.update({
+        where: { id },
+        data: {
+            summary_content: summary,
+            Notes_tags: tags
+        }
+    });
+};
 //# sourceMappingURL=notes_repo.js.map
